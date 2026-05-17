@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OSS Quick Start
+
+**AI-powered assistant that analyzes any open-source GitHub repository and generates a developer-friendly onboarding guide.**
+
+Built with Next.js, Tailwind CSS, and Anthropic Claude AI.
+
+---
+
+## Features
+
+- **Project Overview** — tech stack, language breakdown, and project summary
+- **Quick Start** — local setup instructions extracted from README, package.json, Makefile, etc.
+- **Current Issues Analysis** — open issues grouped by type (bug, feature, good first issue)
+- **Where You Can Help** — beginner-friendly issues and areas lacking tests or docs
+- **Active Contributors** — top contributors with their focus areas
+
+---
+
+## Tech Stack
+
+- **Frontend:** Next.js 16 (App Router) + Tailwind CSS v4
+- **Backend:** Next.js API Routes
+- **AI:** Anthropic Claude API (`claude-sonnet-4-20250514`)
+- **Data:** GitHub REST API
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- [Anthropic API Key](https://console.anthropic.com/)
+- (Optional) GitHub Token for higher rate limits
+
+### Installation
+
+```bash
+git clone https://github.com/Madinkaa/oss-quick-start.git
+cd oss-quick-start
+npm install
+```
+
+### Environment Variables
+
+Create a `.env.local` file:
+
+```env
+ANTHROPIC_API_KEY=your_anthropic_api_key_here
+GITHUB_TOKEN=your_github_token_here
+```
+
+> **Note:** `GITHUB_TOKEN` is optional, but recommended. Without it, you're limited to 60 GitHub API requests/hour. With a token, the limit is 5,000/hour.
+
+### Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app runs at **http://localhost:3456**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
+### Vercel (Recommended)
 
-To learn more about Next.js, take a look at the following resources:
+1. Push this repo to GitHub
+2. Import it on [Vercel](https://vercel.com)
+3. Add `ANTHROPIC_API_KEY` and `GITHUB_TOKEN` as environment variables
+4. Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+app/
+  page.tsx              # Main UI
+  layout.tsx            # Root layout
+  globals.css           # Global styles + animations
+  api/analyze/route.ts  # API route: fetches GitHub data + calls Claude
+components/
+  GuideRenderer.tsx     # Markdown renderer with syntax highlighting
+  LoadingSteps.tsx      # Animated loading indicator
+  ThemeProvider.tsx     # Dark mode provider
+lib/
+  github.ts             # GitHub API fetcher functions
+  claude.ts             # Claude API wrapper
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+MIT
+
+---
+
+Built by [Madinkaa](https://github.com/Madinkaa)
